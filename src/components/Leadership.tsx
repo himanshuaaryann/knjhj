@@ -6,7 +6,7 @@ const leaders = [
     name: 'Mr. Vikas Thakral',
     title: 'Founder & Real Estate Director',
     initial: 'V',
-    description: 'Leading property sales, investments, and client relationships with decades of industry expertise. Vikas has personally overseen thousands of property transactions across Panipat, building a reputation for trust and transparency.',
+    description: 'Leading property sales, investments, and client relationships with decades of industry expertise. Mr Vikas has personally overseen thousands of property transactions across Panipat, building a reputation for trust and transparency.',
     expertise: ['Property Sales', 'Investment Advisory', 'Client Relations', 'Market Analysis'],
     image: 'https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=400',
   },
