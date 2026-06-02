@@ -1,0 +1,725 @@
+@import "tailwindcss";
+
+/* ============================================
+   THAKRAL REAL ESTATE - LUXURY GLOBAL STYLES
+   ============================================ */
+
+:root {
+  --navy-950: #020817;
+  --navy-900: #0a1628;
+  --navy-800: #0f2040;
+  --navy-700: #142855;
+  --navy-600: #1a3366;
+  --gold-100: #fef9e7;
+  --gold-200: #fdebc0;
+  --gold-300: #f5d07a;
+  --gold-400: #e8b84b;
+  --gold-500: #c9922a;
+  --gold-600: #b07a1e;
+  --gold-glow: rgba(201, 146, 42, 0.3);
+  --white: #ffffff;
+  --white-90: rgba(255,255,255,0.9);
+  --white-70: rgba(255,255,255,0.7);
+  --white-50: rgba(255,255,255,0.5);
+  --white-20: rgba(255,255,255,0.2);
+  --white-10: rgba(255,255,255,0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--navy-950);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-900); }
+::-webkit-scrollbar-thumb { background: var(--gold-500); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-400); }
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.font-serif { font-family: 'Cormorant Garamond', serif; }
+.font-display { font-family: 'Playfair Display', serif; }
+.font-sans { font-family: 'Montserrat', sans-serif; }
+
+/* ============================================
+   GOLD GRADIENT TEXT
+   ============================================ */
+.gold-text {
+  background: linear-gradient(135deg, #f5d07a 0%, #e8b84b 30%, #c9922a 60%, #f5d07a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: goldShimmer 4s linear infinite;
+}
+
+.gold-text-static {
+  background: linear-gradient(135deg, #f5d07a 0%, #e8b84b 50%, #c9922a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ============================================
+   GOLD BORDER & DIVIDER
+   ============================================ */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9922a, #f5d07a, #c9922a, transparent);
+}
+
+.gold-divider-v {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #c9922a, #f5d07a, #c9922a, transparent);
+}
+
+.gold-border {
+  border: 1px solid rgba(201, 146, 42, 0.4);
+}
+
+/* ============================================
+   GLASSMORPHISM
+   ============================================ */
+.glass {
+  background: rgba(10, 22, 40, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 146, 42, 0.2);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(2, 8, 23, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 146, 42, 0.15);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #f5d07a 0%, #c9922a 50%, #b07a1e 100%);
+  color: #020817;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-gold:hover::before { left: 100%; }
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(201, 146, 42, 0.5);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 31px;
+  background: transparent;
+  color: #f5d07a;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(245, 208, 122, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(245, 208, 122, 0.1);
+  border-color: #f5d07a;
+  color: #f5d07a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201, 146, 42, 0.25);
+}
+
+.btn-white-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 31px;
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+}
+
+.btn-white-outline:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   SECTION STYLES
+   ============================================ */
+.section-padding {
+  padding: 100px 0;
+}
+
+.section-padding-sm {
+  padding: 70px 0;
+}
+
+.container-luxury {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c9922a;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.section-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.8;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(201, 146, 42, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(201, 146, 42, 0.6); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes heroSlide {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.animate-gold-pulse { animation: goldPulse 3s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* ============================================
+   CARD STYLES
+   ============================================ */
+.property-card {
+  background: rgba(10, 22, 40, 0.9);
+  border: 1px solid rgba(201, 146, 42, 0.2);
+  transition: all 0.4s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.property-card:hover {
+  border-color: rgba(201, 146, 42, 0.5);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(201, 146, 42, 0.15);
+}
+
+.property-card .card-image {
+  overflow: hidden;
+  position: relative;
+}
+
+.property-card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.property-card:hover .card-image img {
+  transform: scale(1.08);
+}
+
+/* ============================================
+   IMAGE OVERLAY
+   ============================================ */
+.img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 8, 23, 0.9) 0%, rgba(2, 8, 23, 0.3) 60%, transparent 100%);
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar-scrolled {
+  background: rgba(2, 8, 23, 0.97) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroSlide 8s ease-out forwards;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(2, 8, 23, 0.93) 0%,
+    rgba(10, 22, 40, 0.85) 40%,
+    rgba(20, 40, 85, 0.7) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* ============================================
+   TRUST BAR
+   ============================================ */
+.trust-bar {
+  background: linear-gradient(135deg, rgba(10, 22, 40, 0.98), rgba(20, 40, 85, 0.98));
+  border-top: 1px solid rgba(201, 146, 42, 0.3);
+  border-bottom: 1px solid rgba(201, 146, 42, 0.3);
+}
+
+/* ============================================
+   TIMELINE
+   ============================================ */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(201, 146, 42, 0.5), transparent);
+  transform: translateX(-50%);
+}
+
+/* ============================================
+   SWIPER OVERRIDES
+   ============================================ */
+.swiper-pagination-bullet {
+  background: rgba(201, 146, 42, 0.5) !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #c9922a !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
+
+/* ============================================
+   MAP PLACEHOLDER
+   ============================================ */
+.map-container {
+  width: 100%;
+  height: 450px;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+.luxury-input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201, 146, 42, 0.25);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  padding: 14px 18px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.luxury-input::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+.luxury-input:focus {
+  border-color: rgba(201, 146, 42, 0.6);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 20px rgba(201, 146, 42, 0.1);
+}
+
+.luxury-select {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201, 146, 42, 0.25);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  padding: 14px 18px;
+  transition: all 0.3s ease;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.luxury-select option {
+  background: #0a1628;
+  color: #ffffff;
+}
+
+.luxury-select:focus {
+  border-color: rgba(201, 146, 42, 0.6);
+  box-shadow: 0 0 20px rgba(201, 146, 42, 0.1);
+}
+
+.luxury-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201, 146, 42, 0.25);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  padding: 14px 18px;
+  transition: all 0.3s ease;
+  outline: none;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.luxury-textarea::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+/* ============================================
+   ARENA BRANDING PROTECTION
+   ============================================ */
+iframe[src*="arena"],
+[class*="arena"],
+[id*="arena"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  max-height: 0 !important;
+  max-width: 0 !important;
+}
+
+iframe[src*="arena"] {
+  border: none !important;
+}
+
+.luxury-textarea:focus {
+  border-color: rgba(201, 146, 42, 0.6);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 20px rgba(201, 146, 42, 0.1);
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+@media (max-width: 1280px) {
+  .container-luxury { max-width: 1140px; }
+}
+
+@media (max-width: 1024px) {
+  .container-luxury { max-width: 960px; }
+  .section-padding { padding: 80px 0; }
+}
+
+@media (max-width: 768px) {
+  .container-luxury { padding: 0 20px; }
+  .section-padding { padding: 60px 0; }
+  .section-padding-sm { padding: 50px 0; }
+}
+
+@media (max-width: 480px) {
+  .container-luxury { padding: 0 16px; }
+  .section-padding { padding: 50px 0; }
+  .btn-gold, .btn-outline-gold, .btn-white-outline {
+    padding: 12px 24px;
+    font-size: 12px;
+  }
+}
+
+/* Gold gradient background sections */
+.bg-navy-gradient {
+  background: linear-gradient(180deg, #020817 0%, #0a1628 50%, #020817 100%);
+}
+
+.bg-navy-dark {
+  background: #020817;
+}
+
+.bg-navy-medium {
+  background: #0a1628;
+}
+
+.bg-navy-light {
+  background: #0f2040;
+}
+
+/* Section divider */
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #f5d07a, #c9922a);
+  margin: 16px 0;
+}
+
+/* Gold dot */
+.gold-dot {
+  width: 8px;
+  height: 8px;
+  background: #c9922a;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #020817;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Hover gold glow card */
+.hover-gold-glow {
+  transition: all 0.4s ease;
+}
+
+.hover-gold-glow:hover {
+  box-shadow: 0 0 40px rgba(201, 146, 42, 0.2), 0 20px 60px rgba(0,0,0,0.4);
+  border-color: rgba(201, 146, 42, 0.4) !important;
+}
+
+/* Image reveal animation */
+@keyframes imageReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+.image-reveal {
+  animation: imageReveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+/* Prevent any overflow */
+section, div {
+  max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================
+   ADDITIONAL RESPONSIVE SAFETY
+   ============================================ */
+
+/* Ensure no horizontal overflow anywhere */
+html, body, #root {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* All grids are safe on small screens */
+@media (max-width: 400px) {
+  .container-luxury {
+    padding: 0 12px !important;
+  }
+  
+  h1, h2, h3 {
+    word-break: break-word;
+    hyphens: auto;
+  }
+}
+
+/* Ensure all buttons don't overflow on very small screens */
+@media (max-width: 360px) {
+  .btn-gold, .btn-outline-gold, .btn-white-outline {
+    padding: 11px 18px !important;
+    font-size: 11px !important;
+    letter-spacing: 1px !important;
+  }
+}
+
+/* Prevent image overflow */
+.card-image img,
+.hero-bg img {
+  object-fit: cover;
+}
+
+/* Navbar z-index safety */
+nav {
+  z-index: 1000;
+}
+
+/* Section content never overflows */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cards never overflow containers */
+.property-card {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Text never clips */
+p, h1, h2, h3, h4, span, div {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Form inputs always fit */
+input, select, textarea, button {
+  max-width: 100%;
+}
+
+/* Swiper safe */
+.swiper {
+  overflow: hidden !important;
+}
+
