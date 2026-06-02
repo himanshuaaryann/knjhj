@@ -14,7 +14,7 @@ const leaders = [
     name: 'Mr. Arnav Thakral',
     title: 'Director – Construction & Development',
     initial: 'A',
-    description: 'Leading construction projects, project execution, and future development initiatives. Arnav brings engineering precision and architectural vision to every project, ensuring landmark quality in every development.',
+    description: 'Leading construction projects, project execution, and future development initiatives. Mr Arnav brings engineering precision and architectural vision to every project, ensuring landmark quality in every development.',
     expertise: ['Project Management', 'Construction Oversight', 'Architecture', 'Development Planning'],
     image: 'https://images.pexels.com/photos/8961073/pexels-photo-8961073.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=400',
   },
